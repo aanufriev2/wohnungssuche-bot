@@ -1,0 +1,1 @@
+const t=document.body.innerText;if(/Vielen Dank!\s*Ihre Anfrage wurde erfolgreich/.test(t))return "OK";if(/Es ist ein Fehler aufgetreten|Failed to submit contact form/.test(t))return "ERR";if(/Wird gesendet/.test(t))return "SENDING";return "UNKNOWN";

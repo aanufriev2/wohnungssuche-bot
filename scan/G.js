@@ -1,0 +1,3 @@
+const sl=[...new Set([...document.querySelectorAll('a[href*="/angebote/details/"]')].map(a=>a.getAttribute('href').match(/details\/([\w-]+)/)[1]))];R.total=sl.length;const neu=sl.filter(s=>!S.has(s));R.neu=neu.length;
+await P(neu,async s=>{const d=await D('/wohnungen-berlin/angebote/details/'+s+'/'),t=d.body.textContent.replace(/\s+/g,' '),g=re=>(t.match(re)||[])[1];if(!CFG.wbs&&g(/WBS erforderlich:?\s*(Ja|Nein)/)=='Ja')return rej(s,'wbs');
+chk(s,N(g(/Nettokaltmiete[^\d]{0,25}([\d.,]+)/)),N(g(/(?:Warmmiete|Gesamtmiete)[^\d]{0,25}([\d.,]+)/)),{num:g(/Objektnummer:?\s*([\w\-\/.]+)/),zi:g(/Anzahl der Zimmer:?\s*([\d,]+)/),m2:g(/Größe:?\s*ca\.?\s*([\d,]+)/),x:X(t.replace(/WBS/g,''))})});return end()

@@ -1,0 +1,4 @@
+const EXT=[];
+const j=await(await fetch('/?type=999&tx_howrealestate_json_list[action]=immoList',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','X-Requested-With':'XMLHttpRequest'},body:''})).json(),O=(j.immoobjects||[]).map(o=>({id:(o.link.match(/detail\/([\d-]+)\.html/)||[])[1],w:+o.rent,m2:+o.area||null,wbs:o.wbs,d:o.district,a:o.title}));R.total=O.length;R.proj=(j.projectteaser||[]).length;
+for(const o of O){if(!o.id||S.has(o.id))continue;R.neu++;if(o.wbs=='ja'&&!CFG.wbs)rej(o.id,'wbs');else if(/Brandenburg/.test(o.d))rej(o.id,'brandenburg');else if(o.m2&&o.m2<CFG.m2Min)rej(o.id,'klein');else if(o.w>LIM(o.m2)[3])rej(o.id,'preis');else if(o.w>LIM(o.m2)[1]){S.add(o.id);R.near.push(o)}else R.cand.push(o)}
+R.ext=EXT.filter(e=>e&&!S.has(e)&&!O.some(o=>o.id==e));R.ext.forEach(e=>S.add(e));return end()

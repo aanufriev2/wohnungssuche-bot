@@ -1,0 +1,9 @@
+{
+  "name": "wohnungssuche-bot",
+  "private": true,
+  "type": "module",
+  "description": "Berlin flat hunt run by Claude Code: scanners, browser helper, application scripts (see README.md, CLAUDE.md)",
+  "dependencies": {
+    "playwright": "1.56.1"
+  }
+}

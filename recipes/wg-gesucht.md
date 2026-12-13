@@ -1,0 +1,8 @@
+# WG-Gesucht
+Mechanics: EV = dispatch pointerdown/mousedown/mouseup/click; inputs = native value setter + input/change/blur. REAL click = a real mouse click: `node br.mjs clicksel/clicktext/click`. "computer wait" = `node br.mjs wait`, screenshot = `node br.mjs shot`, find/ref = `clicktext`/`clicksel`.
+
+WG-Gesucht (private landlords; logged out → log in with WGG_EMAIL/WGG_PASSWORD, see below): https://www.wg-gesucht.de/nachricht-senden/<slug>.<id>.html (from cand.u). First visit: modal "Wichtige Sicherheitstipps" → REAL click "Ich habe die Sicherheitstipps gelesen". Letter via native setter into textarea#message_input + input/change/keyup/blur, then REAL click "Senden" (the button moves after the text is inserted; stale coordinates and stale refs miss silently — take a fresh screenshot or find right before clicking). Verify "wurde erfolgreich kontaktiert"; if absent, locate the button again and click again (text stays). Orange "Bonitätsauskunft" box, Bewerbermappe/ID/Einkommensnachweis, /wgg-plus-shop links, "Oben im Postfach erscheinen" = paid upsell, never touch; they don't block sending.
+Log in first with WGG_EMAIL / WGG_PASSWORD (header "Login", `node br.mjs fillenv`).
+
+## Letter for WG-Gesucht
+WG-Gesucht: the message IS the application. Greet by the name from "Nachricht senden an …" ("Hallo Matthias,"); language = the ad's language (English ad → English letter); the first sentence answers the landlord's own conditions (one person only, no pets, Anmeldung…). Add "E-Mail: <person.email>" at the end, above letter.extra. NO phone number anywhere on WG-Gesucht. If the ad welcomes a language the user speaks natively (profil.json person.languages) → say so in the last line.

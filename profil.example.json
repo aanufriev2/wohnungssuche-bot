@@ -1,0 +1,62 @@
+{
+  "_": "EXAMPLE with invented data. The setup interview (SETUP.md) writes the real file profil.json in this format.",
+  "person": {
+    "salutation": "Herr",
+    "firstName": "Max",
+    "lastName": "Mustermann",
+    "email": "max.wohnung@example.com",
+    "phone": "+49 170 1234567",
+    "street": "Musterstraße",
+    "houseNo": "1",
+    "zip": "04109",
+    "city": "Leipzig",
+    "country": "Deutschland",
+    "birthDate": "01.01.1990",
+    "birthPlace": "Hamburg",
+    "nationality": "deutsch",
+    "maritalStatus": "ledig",
+    "languages": "Deutsch (Muttersprache), Englisch",
+    "note": ""
+  },
+  "household": { "persons": 1, "adults": 1, "children": 0, "pets": false, "smoker": false, "note": "" },
+  "job": { "status": "angestellt", "title": "Softwareentwickler", "employer": "Beispiel GmbH", "since": "2021", "permanent": true, "note": "" },
+  "income": { "net": 2800, "min": 2800, "max": 2800 },
+  "wbs": { "has": false, "note": "" },
+  "selfDisclosure": { "insolvency": false, "rentArrears": false, "eviction": false, "felony": false, "note": "" },
+  "insurance": { "hausrat": true, "haftpflicht": true },
+  "search": {
+    "kaltMax": 700, "warmMax": 950, "kaltNear": 720, "warmNear": 975,
+    "m2Min": 30, "roomsMin": 1, "roomsMax": 0,
+    "moveIn": "sofort",
+    "wishes": "gern mit Balkon; kein Erdgeschoss"
+  },
+  "letter": {
+    "about": "Kurz zu mir: Ich bin Max, 36, und arbeite seit 2021 unbefristet als Softwareentwickler bei der Beispiel GmbH. Einkommensnachweise, SCHUFA-Auskunft und Mietschuldenfreiheitsbescheinigung reiche ich gerne ein.",
+    "household": "Ich würde allein einziehen, habe keine Haustiere und rauche nicht. Ich bin ein ruhiger, ordentlicher Mieter. Zurzeit wohne ich in Leipzig und ziehe für meine Arbeit nach Berlin.",
+    "viewing": "Für eine Besichtigung bin ich zeitlich sehr flexibel – auch kurzfristig.",
+    "extra": "",
+    "signature": "Max Mustermann",
+    "short": "Ich: Max, 36, Softwareentwickler (unbefristet), allein, Nichtraucher, keine Haustiere. Unterlagen reiche ich sofort ein, Besichtigung jederzeit. Viele Grüße, Max Mustermann"
+  },
+  "forms": {
+    "_": "Exact option texts/values of the portals' forms (SETUP.md block 10). \"\" = not known yet: the script stops and prints the options.",
+    "is24": {
+      "salutation": "MALE",
+      "extra": {
+        "numberOfPersons": "Einpersonenhaushalt", "numberOfAdults": "1", "numberOfKids": "0",
+        "hasPets": "Nein", "smoker": "Nein", "forCommercialPurposes": "Nein", "rentArrears": "Nein", "insolvencyProcess": "Nein",
+        "employmentRelationship": "Angestellte:r", "employmentStatus": "Unbefristet", "incomeAmount": "2800"
+      }
+    },
+    "immowelt": { "salutation": "mr", "householdType": "Einpersonenhaushalt", "workStatus": "", "netMonthlyIncome": "" },
+    "dw": { "einkommensart": "1", "monatliches_nettoeinkommen": "M_2" },
+    "everreal": { "salutationOption": "Mr.", "salutationValue": "MR" },
+    "immomio": { "beschaeftigungsstatus": "Angestellt" }
+  },
+  "docs": [
+    { "file": "docs/SCHUFA.pdf", "kind": "schufa", "validUntil": "2027-03-01", "note": "SCHUFA-BonitätsCheck" },
+    { "file": "docs/Gehaltsabrechnungen.pdf", "kind": "income", "validUntil": "", "note": "letzte 3 Gehaltsabrechnungen in einem PDF" }
+  ],
+  "mail": { "archiveLabel": "" },
+  "report": { "language": "русский" }
+}

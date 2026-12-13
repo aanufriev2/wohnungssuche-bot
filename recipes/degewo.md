@@ -1,0 +1,12 @@
+# degewo
+**Script (normal path):** `node tools/apply.mjs degewo <num> --short "<≤ 70 chars>" --addr "…"` (wraps tools/degewo/apply.sh). The steps below are for when it fails.
+Mechanics: EV = dispatch pointerdown/mousedown/mouseup/click; inputs = native value setter + input/change/blur. REAL click = a real mouse click: `node br.mjs clicksel/clicktext/click`. "computer wait" = `node br.mjs wait`, screenshot = `node br.mjs shot`, find/ref = `clicktext`/`clicksel`.
+
+degewo: detail page; EV on "Anfrage senden"; input[id$="-firstname"].focus() + focus/focusin events; poll until input[name="frc-captcha-response"] starts with "AQQA" (".UNACTIVATED" = not started; takes 10–30 s); only then fill input[id$="-firstname"], [id$="-lastname"], [id$="-email"], [id$="-telephone"], [id$="-notes"] (SHORT letter, max 255 chars since 16.11.2026 — longer text makes the site's bouncer validation block the submit silently: error box "Anmerkungen", URL unchanged; tools/degewo/apply.sh sends one sentence ≤ 70 chars + profil.json letter.short, ≤ 180 chars); EV on the form's button[type=submit] (via setTimeout, the page then navigates and the script result is lost — that is expected) → check location.href = /wohnungsanfrage-erfolgsseite. No duplicate protection. Captcha stuck → leave filled, report.
+
+Follow-up form (mail "Bestätigung Ihrer Anfrage … Bitte füllen Sie das beigefügte Formular aus", link vermietung.degewo.de/…/property/application/form/…):
+**Script:** `bash tools/degewo/followup.sh "<form url>"` (answers from profil.json; WBS holders: by hand). By hand: real clicks + `node br.mjs type`: [id$="telefonnummer_0"] person.phone · [id$="numberPersonsTotal_0"] household.persons · [id$="kids_1"] household.children ·
+[id*="monthly_net_income"] income.net · WBS question ("Liegt Ihnen ein Wohnberechtigungsschein … vor?", radio [id$="wbs_available_$$_0_1-input"] = "Nein"; with a WBS choose "Ja" and fill what it then asks from profil.json wbs.note) · clicksel 'mat-select' → clicktext 'Für mich selbst' · clicktext Absenden → /public-ui/success
+"Formular erfolgreich abgeschickt!". The mail's "withdraw" link is never opened. Already filled → the form page shows "Sie haben das Formular bereits am <Datum> ausgefüllt" (check this first; never resubmit, it overwrites). Tested 18.10.2026.
+
+403 "Forbidden" after submit (seen 21.10.2026 from the Playwright browser, independent of the letter text): do not retry in a loop → "?" and report; the user can send that one by hand in his own browser.

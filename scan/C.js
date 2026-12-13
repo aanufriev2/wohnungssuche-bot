@@ -1,0 +1,8 @@
+const ev=el=>['pointerdown','mousedown','mouseup','click'].forEach(t=>el.dispatchEvent(new MouseEvent(t,{bubbles:true}))),M={},A={},grab=()=>document.querySelectorAll('a[href*="/mieten/mietangebote/"]').forEach(a=>{const m=a.getAttribute('href').match(/-89-(\d+)$/);if(m)M[m[1]]=a.getAttribute('href')});
+const b=[...document.querySelectorAll('button,a')].find(x=>/Finden/.test(x.innerText));if(b){ev(b);await W(3000)}grab();
+for(let i=0;i<8;i++){const nx=document.querySelector('.pagination a.next');if(!nx)break;ev(nx);await W(3000);grab()}
+const q='/api/deuwo-real-estate/list?limit=15&rentType=miete&city=Berlin&immoType=wohnung&minRooms=Beliebig&floor=Beliebig&bathtub=0&bathwindow=0&bathshower=0&furnished=0&kitchenEBK=0&toiletSeparate=0&disabilityAccess=egal&seniorFriendly=0&balcony=egal&parkingCarport=0&parkingStellplatz=0&parkingGarage=0&parkingTiefgarage=0&subsidizedHousingPermit=egal&dataSet=deuwo';
+for(const u of [q,q+'&offset=15'])try{(await(await fetch(u)).json()).results.forEach(o=>{A[o.wrk_id]=o.strasse+', '+o.plz+' '+o.ort;M[o.wrk_id]=M[o.wrk_id]||'/mieten/mietangebote/'+o.slug})}catch(e){R.err.push('api')}
+R.total=Object.keys(M).length;const neu=Object.keys(M).filter(i=>!S.has(i));R.neu=neu.length;
+await P(neu,async id=>{const d=await D(M[id]),t=d.body.textContent.replace(/\s+/g,' '),ti=d.title||'';if(/ab \d\d Jahr|Senioren(wohn|resid)|für Senio/i.test(ti))return rej(id,'alter');
+chk(id,N((t.match(/([\d.,]+)\s*€\s*Kaltmiete/)||[])[1]),N((t.match(/([\d.,]+)\s*€\s*Warmmiete/)||[])[1]),{u:M[id],a:A[id],m2:QM(t),t:ti.slice(0,60),x:X(t.replace(/.*?Objektbeschreibung/,''))})});return end()

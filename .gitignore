@@ -1,0 +1,15 @@
+# personal data — never publish this folder
+profil.json
+.env
+docs/*
+!docs/README.md
+upload/*
+profile/
+state/
+# working files
+.tab
+shot.png
+node_modules/
+scan-result.json
+.work/
+.DS_Store

@@ -1,0 +1,8 @@
+const EXT=[];
+const pg={},sl=new Set(),parse=d=>{d.querySelectorAll('a[href*="tx_openimmo_immobilie%5Bpage%5D"]').forEach(a=>{const m=a.getAttribute('href').match(/page%5D=(\d+)/);if(m&&!pg[m[1]])pg[m[1]]=a.href});d.querySelectorAll('a[href*="/immosuche/details/"]').forEach(a=>sl.add(a.getAttribute('href').match(/details\/([\w-]+)/)[1]))};
+parse(document);const dn=new Set(['1']);for(let i=0;i<15;i++){const n=Object.keys(pg).find(p=>!dn.has(p));if(!n)break;dn.add(n);try{parse(await D(pg[n]))}catch(e){R.err.push('p'+n)}}
+for(const e of EXT)try{const m=(await fetch('/de/properties/'+e+'.html')).url.match(/details\/([\w-]+)/);if(m)sl.add(m[1])}catch(x){}
+R.total=sl.size;const neu=[...sl].filter(s=>!S.has(s));R.neu=neu.length;
+await P(neu,async s=>{const d=await D('/immosuche/details/'+s),ti=d.title||'',t=(d.querySelector('main')||d.body).textContent.replace(/\s+/g,' '),num=((d.documentElement.innerHTML.match(/W\d{4}[-.]\d{5}[-.]\d{4}[-.]\d{4}/)||[''])[0]).replace(/\./g,'-');
+if(/Inserat deaktiviert/.test(t))return rej(s,'weg');{const z=t.indexOf('Zurück zur Übersicht');if(!CFG.wbs&&/WBS-Pflicht/.test(t.slice(z,z+500)))return rej(s,'wbs')}if(/ab \d\d Jahr|Senioren(wohn|resid)|für Senio|Rente/i.test(ti))return rej(s,'alter');
+chk(s,N((t.match(/Nettokaltmiete ([\d.,]+)/)||[])[1]),N((t.match(/([\d.,]+) Euro Warmmiete/)||[])[1]),{num,m2:M2((t.match(/Euro Warmmiete ([\d.,]+) m²/)||[])[1])||QM(t),t:ti.slice(0,70),a:(t.match(/Adresse: (.*?\d{5} Berlin)/)||[])[1],frei:(t.match(/frei ab ([\d.]+|sofort)/)||[])[1],x:X(ti+' | '+t.slice(t.indexOf('Zurück zur Übersicht')).split('Wohnungsanfrage')[0])})});return end()

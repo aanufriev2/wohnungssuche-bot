@@ -1,0 +1,3 @@
+# docs/ — your documents (PDF)
+Put the PDFs here that landlords ask for: SCHUFA, proof of income, Mietschuldenfreiheitsbescheinigung, ID, WBS …
+The setup interview lists them in `profil.json` (`docs`). They never leave this computer except into a landlord's own upload field.
