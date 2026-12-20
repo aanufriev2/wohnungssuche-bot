@@ -25,8 +25,8 @@ This file is the only run instruction. Per-site details are in `recipes/<site>.m
 
 ## 1. Where it runs
 A local AI agent in this folder: written for and tested with Claude Code on macOS. Other agents (Codex …), Windows and Linux are
-untested: a step that fails for such a reason → work around it and say so in the report. Windows: the scripts need bash (Git for
-Windows). Browser = always `node br.mjs …` (own Chromium via Playwright, §8, logins kept in `profile/`);
+untested: a step that fails for such a reason → work around it and say so in the report. Windows: the scripts need bash and Node.js;
+missing → SETUP.md part 1 (you install them, he prepares nothing). Browser = always `node br.mjs …` (own Chromium via Playwright, §8, logins kept in `profile/`);
 scan = always `node scan.mjs`. Never use Chrome, the Claude in Chrome extension or the built-in Claude browser for the search.
 `.env` has `BR_HEADED=1` → the browser window is visible: "leave the tab open" = leave it for the user. Otherwise: put the flat on "?".
 `node` not found → prefix commands with `export PATH="$HOME/.local/node/bin:$PATH";`.

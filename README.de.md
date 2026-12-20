@@ -24,7 +24,7 @@ Claude sieht sie nicht.
 ## Einschränkungen (vor der Installation lesen)
 - **Nur Berlin.** Für eine andere Stadt taugt der Bot nicht.
 - **Nur auf dem Mac getestet.** Unter Windows und Linux sollte der Bot ebenfalls laufen, aber das hat noch niemand ausprobiert:
-  Rechne mit Ecken und Kanten. Windows braucht zusätzlich Git for Windows (https://git-scm.com/download/win).
+  Rechne mit Ecken und Kanten. Fehlt auf deinem Rechner ein Programm, sagt der Agent Bescheid und installiert es mit deiner Erlaubnis.
 - **Du brauchst einen KI-Agenten, der auf deinem eigenen Rechner arbeitet** – einen von zweien:
   - **Claude**, Plan Pro oder höher (Tab „Code“ der Claude-App). Damit wurde der Bot gebaut und getestet. Im kostenlosen Plan fehlt
     der Tab „Code“.

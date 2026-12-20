@@ -22,6 +22,9 @@ From then on everything you say, every report and the map page are in that langu
 words (CLAUDE.md, top). Letters and forms to landlords are German whatever he chose.
 
 ## Part 1 — install (once)
+Windows only (untested), before step 1: the user was not asked to prepare anything. `bash` missing → tell him in one sentence why
+(the bot's scripts are written for bash) and install Git for Windows yourself: `winget install --id Git.Git -e`; `node` missing →
+`winget install OpenJS.NodeJS.LTS`. He confirms the permission prompts; a new session may be needed before the new programs are found.
 1. `bash tools/install.sh` (takes a few minutes; installs Node.js into `~/.local/node` if it is missing, Playwright and its Chromium,
    creates `.env`, runs a browser self-test). It ends with `INSTALL OK` or `INSTALL FAIL: <reason>`.
 2. FAIL → read the reason, fix what you can (network → retry; unsupported system or missing Node.js on Windows → do what the message says), run it again.

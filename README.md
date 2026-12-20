@@ -25,7 +25,7 @@ in a form. You type the passwords into the file `.env` yourself — never into t
 ## Limitations (read before installing)
 - **Berlin only.** The bot is of no use for another city.
 - **Tested on a Mac only.** It should also run on Windows and Linux, but nobody has tried that yet: expect rough edges.
-  Windows additionally needs Git for Windows (https://git-scm.com/download/win).
+  If a program is missing on your computer, the agent tells you and installs it with your permission.
 - **You need an AI agent that works on your own computer** — one of two:
   - **Claude**, plan Pro or higher (the Code tab of the Claude app). The bot was built and tested with it. The free plan does not
     include the Code tab.
@@ -211,9 +211,10 @@ repository's link with "install".
 No shell on the user's computer (a plain chat such as chatgpt.com or claude.ai) → tell the user that the bot needs an agent app that
 works on his computer — the Claude app, tab "Code" (plan Pro or higher), or the Codex app (ChatGPT Plus or higher, untested) — see
 "Installation" above (German: `README.de.md`, Russian: `README.ru.md`), and stop.
-1. System: tested on macOS (`uname -s` prints `Darwin`). Linux: the same steps, untested. Windows, untested: run the steps in the
-   bash of Git for Windows (https://git-scm.com/download/win; ask the user to install it if `bash` is missing) and install Node.js 20+ first
-   (`winget install OpenJS.NodeJS.LTS`). Tell the user when his system is one of the untested ones.
+1. System: tested on macOS (`uname -s` prints `Darwin`). Linux: the same steps, untested. Windows, untested: the steps need `bash`
+   and Node.js 20+. The user is not asked to prepare them: whatever is missing you install yourself, with his permission —
+   `winget install --id Git.Git -e` (Git for Windows brings bash), `winget install OpenJS.NodeJS.LTS` — then go on in its bash (a new
+   session may be needed for the new PATH). Tell the user when his system is one of the untested ones.
 2. The bot's folder is `D="$HOME/wohnungssuche-bot"`. If `$D/profil.json` exists, this is an update: the same steps; they do not
    touch the user's data (`profil.json`, `.env`, `state/`, `docs/`, `upload/`, `profile/` are not part of the download).
 3. Download and unpack (no git needed):
