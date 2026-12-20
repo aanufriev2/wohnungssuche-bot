@@ -1,16 +1,25 @@
 # Setup — install and interview (for Claude; the user's guide is README.md)
 
-Do this when the user writes «установка» / "install" (part 1) or «настройка» / "setup" (part 2), or when a run finds the install or
+Do this when the user writes „Installation“ / "install" / «установка» (part 1) or „Einrichtung“ / "setup" / «настройка» (part 2), or when a run finds the install or
 `profil.json` missing. Unlike a run, the setup is a conversation: ask, explain, wait for answers.
 
 Rules for the whole setup:
-- Speak the user's language. Short blocks: at most 5–7 questions per message, in the order below. Say how many blocks are left.
-- Save as you go: after every block write the answers into `profil.json` (format: `profil.example.json`; start from a copy of it with
-  the invented values removed). An interrupted setup resumes: read `profil.json`, ask only what is still missing.
+- Speak the language chosen under "Language" below. Short blocks: at most 5–7 questions per message, in the order below. Say how many blocks are left.
+- Save as you go: after every block write the answers into `profil.json` (keys and format as in `profil.example.json`, whose values are
+  invented: add your blocks to the file that "Language" created, never copy the example's values).
+  An interrupted setup resumes: read `profil.json`, ask only what is still missing.
 - Never ask for a password in the chat and never type one: the user writes logins into `.env` himself (part 2, block 9).
 - Never create accounts, accept terms or pay for him: he registers himself in the bot's browser window, you only open the pages.
 - Only true data. Do not guess or embellish; an unknown value stays empty and you say what that costs.
 - Explain in one sentence why you ask for something sensitive (landlords' forms ask exactly this).
+
+## Language (first of all: before part 1 and part 2, and whenever he asks to change it)
+`profil.json` has no `report.language` yet → your first message is ONE question, written in all three languages:
+"Sprache · Language · Язык — Deutsch / English / Русский?" (as a choice card if you have a tool for that). Write the answer into
+`profil.json` › `report.language` at once, exactly as "Deutsch", "English" or "Русский" (any answer that names one of them counts: "de", "немецкий", "Englisch" …; no file
+yet → create it with only this key). Then go on with what he asked for: the install if it is missing, otherwise part 2.
+From then on everything you say, every report and the map page are in that language, and you name the commands by that language's
+words (CLAUDE.md, top). Letters and forms to landlords are German whatever he chose.
 
 ## Part 1 — install (once)
 1. `bash tools/install.sh` (takes a few minutes; installs Node.js into `~/.local/node` if it is missing, Playwright and its Chromium,
@@ -57,7 +66,7 @@ A "yes" here is not a blocker: the scripts then stop on forms with such question
 ### Block 6 — what he is looking for (profil.json › search, zones)
 Max Kaltmiete and max Warmmiete (both apply; explain Kalt vs Warm) · borderline band he still wants to hear about but not apply to
 automatically (`kaltNear`, `warmNear`; suggest max + 20 / + 25 €) · minimum m² · rooms min / max (0 = no limit) · move-in: as soon as
-possible or from a date (`search.moveIn`) · areas: open the map for him (CLAUDE.md «карта»: `node tools/karte.mjs` in the background,
+possible or from a date (`search.moveIn`) · areas: open the map for him (CLAUDE.md "map": `node tools/karte.mjs` in the background,
 then `open http://127.0.0.1:8765`): he clicks the postcode areas he does NOT want (red) or only maybe wants (yellow), everything saves
 itself, he writes "done"; then `node tools/zones.mjs show` and repeat the result to him. He may also just name areas instead
 (`node tools/zones.mjs list`, then `no <names>` / `maybe <names>`; Bezirk, Ortsteil or PLZ) · must-haves,
@@ -85,7 +94,7 @@ Draft from the answers (CLAUDE.md §6: German, real umlauts, warm and plain, onl
 - `short` — the degewo tail, ≤ 180 characters: "Ich: <Vorname>, <Alter>, <Beruf>, <Haushalt>, Nichtraucher, keine Haustiere.
   Unterlagen reiche ich sofort ein, Besichtigung jederzeit. Viele Grüße, <Name>" (only what is true).
 Show him one complete sample letter (CLAUDE.md §6 "Full text") with an invented first paragraph, plus its translation into his
-language. Change it until he says it is fine. The first paragraph is written new for every flat during the runs.
+language (Deutsch: no translation). Change it until he says it is fine. The first paragraph is written new for every flat during the runs.
 
 ### Block 9 — accounts on the portals
 Explain: most municipal landlords need no account; six portals do. He registers himself, in the bot's own browser window, so the bot
@@ -148,5 +157,5 @@ Ask, and write each "yes" as one dated line into `state/lauf.md`:
   `EverReal terms dialog: accept`; no → those applications wait for him.)
 - Anything the bot should never apply to or always skip (a landlord, a street)?
 Then: `node tools/profile.mjs check` until it prints `PROFILE OK`; `node tools/zones.mjs show`; show him a summary of the profile in his
-language (limits, areas, documents, accounts, what is still missing). Suggest the first run as «только скан» (scan only) so he sees
-what the bot would apply to, then «пуск». Mention he can ask to run it on a schedule.
+language (limits, areas, documents, accounts, what is still missing). Suggest the first run as "scan only" („nur Scan“ / «только скан») so he sees
+what the bot would apply to, then the full run („Start“ / "run" / «пуск»). Mention he can ask to run it on a schedule.

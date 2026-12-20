@@ -58,5 +58,5 @@
     { "file": "docs/Gehaltsabrechnungen.pdf", "kind": "income", "validUntil": "", "note": "letzte 3 Gehaltsabrechnungen in einem PDF" }
   ],
   "mail": { "archiveLabel": "" },
-  "report": { "language": "русский" }
+  "report": { "_": "Language of the bot's messages, reports and map page: Deutsch | English | Русский (first question of the setup).", "language": "Deutsch" }
 }

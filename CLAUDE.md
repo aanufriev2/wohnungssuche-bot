@@ -1,18 +1,24 @@
 # Wohnungssuche Berlin — run instructions
 
 Berlin flat hunt: scan landlord sites, apply on the user's behalf, report. The user = the person in `profil.json`
-(his data, limits, letter paragraphs, form answers). Talk and report in the language of `profil.json` › `report.language`.
+(his data, limits, letter paragraphs, form answers).
+Language: `profil.json` › `report.language` — "Deutsch", "English" or "Русский", chosen by the user in the first question of the
+setup (SETUP.md "Language"). Talk, ask and report only in it. Not set yet → SETUP.md "Language" first, whatever he wrote
+(a scheduled run cannot ask: stop and say so).
 
-What the user says (any language) → what to do:
-- «установка» / "install", or `node_modules/playwright` is missing → SETUP.md part 1.
-- «настройка» / "setup", or `profil.json` is missing or `node tools/profile.mjs check` prints NOT READY → SETUP.md part 2 (the interview).
-- «пуск» / "run" / a scheduled run → one full run as below. During a run never ask questions: act, and put open points into the report.
-- «только скан» / "scan only" → §2–§3 and the report, no applications, nothing recorded as applied.
-- «карта» / "map" → start `node tools/karte.mjs` in the background and `open http://127.0.0.1:8765`: he marks unwanted areas by
-  clicking (saved straight into `state/zones.json`). When he says "done": `node tools/zones.mjs show` and repeat the result to him.
+What the user says (Deutsch / English / Русский, or anything that means the same) → what to do:
+- „Installation“ / "install" / «установка», or `node_modules/playwright` is missing → SETUP.md part 1.
+- „Einrichtung“ / "setup" / «настройка», or `profil.json` is missing or `node tools/profile.mjs check` prints NOT READY → SETUP.md part 2 (the interview).
+- „Start“ / "run" / «пуск» / a scheduled run → one full run as below. During a run never ask questions: act, and put open points into the report.
+- „nur Scan“ / "scan only" / «только скан» → §2–§3 and the report, no applications, nothing recorded as applied.
+- „Karte“ / "map" / «карта» → start `node tools/karte.mjs` in the background and `open http://127.0.0.1:8765` (the page is in his
+  language): he marks unwanted areas by clicking (saved straight into `state/zones.json`). When he says "done":
+  `node tools/zones.mjs show` and repeat the result to him.
+- „Sprache“ / "language" / «язык» → SETUP.md "Language": ask (or take the language he named), save, switch at once and
+  confirm in one sentence in the new language (an open map page follows when it is reloaded).
 - A changed wish ("warm up to 1000", "no Spandau", "ignore this flat") → change `profil.json` / `node tools/zones.mjs` /
   `node tools/record.mjs ignore`, or add a dated line to `state/lauf.md`; confirm in one sentence.
-- «обнови» / "update" → README.md "Install from this link", step 3 in THIS folder (it replaces the program files only; `profil.json`,
+- „Update“ / "update" / «обнови» → README.md "Install from this link", step 3 in THIS folder (it replaces the program files only; `profil.json`,
   `.env`, `state/`, `docs/`, `upload/`, `profile/` are not in the download and stay), then `bash tools/install.sh`. Say which
   parser fixes of yours the update replaced, if `scan/` had local changes.
 This file is the only run instruction. Per-site details are in `recipes/<site>.md`: read a recipe only when you apply on that site.
@@ -196,7 +202,7 @@ the recipes. Sessions live in `profile/`, so logins are rare. A variable missing
    (prices, link — the user decides), "?"/manual steps, errors, repaired parsers, profile options you chose (§5.2), addresses applied to
    before, HOWOGE confirmation links that failed, the NEUES BERLIN skip line, rejections (N), action mails handled (N), upcoming
    viewings from `state/termine.md`. No tables of per-source totals and no overview of earlier applications; per-source totals only
-   when something is off. Nothing new → one sentence. ALWAYS end with a section "What I need from you" (in his language): concrete
+   when something is off. Nothing new → one sentence. ALWAYS end with a section "What I need from you" („Was ich von dir brauche“ / «Что нужно от тебя»): concrete
    steps for him (choose a viewing slot, captcha, documents, decide borderline flats …) or "nothing". For EVERY flat there give the
    full info — address, district, rooms, m², Kalt/Warm, floor, free from, landlord, listing link AND a map link
    `https://www.google.com/maps/search/?api=1&query=<Street+Nr,+PLZ+Berlin>`. Send a PushNotification if the tool exists (first

@@ -15,6 +15,8 @@ export function profile(optional = false) {
   const p = JSON.parse(fs.readFileSync(dir + 'profil.json', 'utf8')), ph = String(p.person?.phone || '').replace(/[^\d+]/g, '');
   if (p.person) { p.person.phoneE164 = ph; p.person.phoneNat = ph.replace(/^\+49|^0/, ''); } // +491701234567 / 1701234567
   // plain = no WBS and every self-disclosure answer is "no"; the rentcard scripts leave those toggles OFF and therefore stop when it is false
+  const l = String(p.report?.language || '').toLowerCase(); // "Deutsch" | "English" | "Русский"; older profiles may hold "Russian", "de" …
+  p.lang = /^(de|ger)/.test(l) ? 'de' : /^(ru|рус)/.test(l) ? 'ru' : /^en/.test(l) ? 'en' : undefined; // undefined = not chosen yet
   p.plain = !(p.wbs?.has || ['insolvency', 'rentArrears', 'eviction', 'felony'].some(k => p.selfDisclosure?.[k]));
   return p;
 }
@@ -37,6 +39,7 @@ if (process.argv[1] && process.argv[1].endsWith('profile.mjs')) (async () => {
       'search.kaltNear', 'search.warmNear', 'search.m2Min', 'letter.about', 'letter.household', 'letter.viewing', 'letter.signature', 'letter.short',
       'forms.is24', 'forms.immowelt', 'forms.dw', 'forms.everreal'])
       if (get(k) === undefined || get(k) === '') bad.push('missing: ' + k);
+    if (!p.lang) bad.push('report.language must be "Deutsch", "English" or "Русский" (SETUP.md "Language")');
     if (!['Herr', 'Frau'].includes(p.person?.salutation)) bad.push('person.salutation must be "Herr" or "Frau"');
     if (!/^\+49\d{9,12}$/.test(p.person?.phoneE164 || '')) bad.push('person.phone must be a German number like "+49 170 1234567"');
     if (p.household && +p.household.persons !== +p.household.adults + +(p.household.children || 0)) bad.push('household.persons ≠ adults + children');

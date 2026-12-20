@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="ru">
-<title>Карта районов</title>
+<html lang="en">
+<title>Berlin</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -67,37 +67,63 @@ aside p{margin:0;color:var(--muted);font-size:13px}
 }
 </style>
 <header>
-  <h1>Карта районов</h1>
-  <div class="brush" role="group" aria-label="Кисть">
-    <button id="b-no" data-v="no" aria-pressed="true"><span class="sw no"></span>Не подходит</button>
-    <button id="b-maybe" data-v="maybe" aria-pressed="false"><span class="sw maybe"></span>Под вопросом</button>
-    <button id="b-ok" data-v="" aria-pressed="false"><span class="sw ok"></span>Подходит (стереть)</button>
+  <h1 data-t="title"></h1>
+  <div class="brush" role="group" data-ta="aria-label:brush">
+    <button id="b-no" data-v="no" aria-pressed="true"><span class="sw no"></span><span data-t="no"></span></button>
+    <button id="b-maybe" data-v="maybe" aria-pressed="false"><span class="sw maybe"></span><span data-t="maybe"></span></button>
+    <button id="b-ok" data-v="" aria-pressed="false"><span class="sw ok"></span><span data-t="erase"></span></button>
   </div>
   <div class="find">
-    <input id="find" list="places" placeholder="Ortsteil, станция или индекс" autocomplete="off">
+    <input id="find" list="places" data-ta="placeholder:find" autocomplete="off">
     <datalist id="places"></datalist>
-    <span class="status" id="status">Загрузка…</span>
+    <span class="status" id="status" data-t="loading"></span>
   </div>
 </header>
 <main>
-  <div id="map" aria-label="Карта Берлина по почтовым индексам"></div>
+  <div id="map" data-ta="aria-label:mapAria"></div>
   <aside>
     <section>
-      <h2>Как это работает</h2>
-      <p>Выбери кисть и нажимай на участки карты. Каждый участок — один почтовый индекс (PLZ), поэтому большой район можно отметить частями. Всё сохраняется само в папку бота; при следующем запуске скан берёт эту карту. Когда закончишь, напиши боту «готово».</p>
+      <h2 data-t="howH"></h2>
+      <p data-t="howP"></p>
     </section>
-    <section class="legend" aria-label="Обозначения">
-      <span class="sw no"></span><span><b>Не подходит</b> — не подаю заявки</span>
-      <span class="sw maybe"></span><span><b>Под вопросом</b> — не подаю, только пишу в отчёте</span>
-      <span class="sw ok"></span><span><b>Подходит</b> — подаю как обычно</span>
+    <section class="legend" data-ta="aria-label:legend">
+      <span class="sw no"></span><span data-t="legNo"></span>
+      <span class="sw maybe"></span><span data-t="legMaybe"></span>
+      <span class="sw ok"></span><span data-t="legOk"></span>
     </section>
-    <section class="group" id="list-no"><h2>Не подходит</h2></section>
-    <section class="group" id="list-maybe"><h2>Под вопросом</h2></section>
+    <section class="group" id="list-no"></section>
+    <section class="group" id="list-maybe"></section>
     <section>
-      <p>Если в объявлении нет индекса, только название Ortsteil: весь Ortsteil красный — пропускаю, частично — пишу в отчёте.</p>
+      <p data-t="note"></p>
     </section>
   </aside>
 </main>
+<script>
+// UI texts. The language comes from <html lang>, which tools/karte.mjs sets from profil.json › report.language.
+const T = {
+  en: { title: 'Area map', brush: 'Brush', no: 'Not suitable', maybe: 'Maybe', erase: 'Suitable (erase)', find: 'Ortsteil, station or postcode',
+    loading: 'Loading…', mapAria: 'Map of Berlin by postcode', howH: 'How it works',
+    howP: 'Pick a brush and click the areas on the map. Each area is one postcode (PLZ), so a large district can be marked in parts. Everything is saved automatically in the bot’s folder; the next scan uses this map. When you are done, tell the bot “done”.',
+    legend: 'Legend', legNo: '<b>Not suitable</b> — I do not apply', legMaybe: '<b>Maybe</b> — I do not apply, I only mention it in the report', legOk: '<b>Suitable</b> — I apply as usual',
+    note: 'If a listing has no postcode, only the name of the Ortsteil: the whole Ortsteil is red — I skip it; only part of it — I mention it in the report.',
+    empty: 'Nothing marked yet', show: 'Show on the map', map: 'Map', noData: 'No map data', saving: 'Saving…', saved: 'Saved', notSaved: 'Not saved', offline: 'No connection to the bot', ready: 'Ready' },
+  de: { title: 'Gebietskarte', brush: 'Pinsel', no: 'Passt nicht', maybe: 'Fraglich', erase: 'Passt (löschen)', find: 'Ortsteil, Bahnhof oder PLZ',
+    loading: 'Lädt…', mapAria: 'Karte von Berlin nach Postleitzahlen', howH: 'So funktioniert es',
+    howP: 'Wähle einen Pinsel und klicke auf die Flächen der Karte. Jede Fläche ist eine Postleitzahl (PLZ), ein großer Bezirk lässt sich also in Teilen markieren. Alles wird automatisch im Ordner des Bots gespeichert; der nächste Scan nutzt diese Karte. Wenn du fertig bist, schreib dem Bot „fertig“.',
+    legend: 'Legende', legNo: '<b>Passt nicht</b> – ich bewerbe mich nicht', legMaybe: '<b>Fraglich</b> – ich bewerbe mich nicht, erwähne es nur im Bericht', legOk: '<b>Passt</b> – ich bewerbe mich wie gewohnt',
+    note: 'Steht in der Anzeige keine PLZ, sondern nur der Ortsteil: Ist der ganze Ortsteil rot, überspringe ich die Wohnung; ist er es nur teilweise, erwähne ich sie im Bericht.',
+    empty: 'Noch nichts markiert', show: 'Auf der Karte zeigen', map: 'Karte', noData: 'Keine Kartendaten', saving: 'Speichere…', saved: 'Gespeichert', notSaved: 'Nicht gespeichert', offline: 'Keine Verbindung zum Bot', ready: 'Bereit' },
+  ru: { title: 'Карта районов', brush: 'Кисть', no: 'Не подходит', maybe: 'Под вопросом', erase: 'Подходит (стереть)', find: 'Ortsteil, станция или индекс',
+    loading: 'Загрузка…', mapAria: 'Карта Берлина по почтовым индексам', howH: 'Как это работает',
+    howP: 'Выбери кисть и нажимай на участки карты. Каждый участок — один почтовый индекс (PLZ), поэтому большой район можно отметить частями. Всё сохраняется само в папку бота; при следующем запуске скан берёт эту карту. Когда закончишь, напиши боту «готово».',
+    legend: 'Обозначения', legNo: '<b>Не подходит</b> — не подаю заявки', legMaybe: '<b>Под вопросом</b> — не подаю, только пишу в отчёте', legOk: '<b>Подходит</b> — подаю как обычно',
+    note: 'Если в объявлении нет индекса, только название Ortsteil: весь Ortsteil красный — пропускаю, частично — пишу в отчёте.',
+    empty: 'Пока ничего не отмечено', show: 'Показать на карте', map: 'Карта', noData: 'Нет данных карты', saving: 'Сохраняю…', saved: 'Сохранено', notSaved: 'Не сохранилось', offline: 'Нет связи с ботом', ready: 'Готово' },
+}, t = { ...T.en, ...T[document.documentElement.lang] }; // a key missing in a translation falls back to English
+document.title = t.title;
+for (const el of document.querySelectorAll('[data-t]')) el.innerHTML = t[el.dataset.t];
+for (const el of document.querySelectorAll('[data-ta]')) { const [a, k] = el.dataset.ta.split(':'); el.setAttribute(a, t[k]); }
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>
 (async () => {
@@ -110,12 +136,12 @@ aside p{margin:0;color:var(--muted);font-size:13px}
 
   const map = L.map('map', { preferCanvas: true, zoomSnap: 0.5, minZoom: 9, maxZoom: 16, attributionControl: true })
     .setView([52.505, 13.405], 10.5);
-  map.attributionControl.setPrefix(false).addAttribution('PLZ, Ortsteile: Geoportal Berlin · Карта: © OpenStreetMap');
+  map.attributionControl.setPrefix(false).addAttribution('PLZ, Ortsteile: Geoportal Berlin · ' + t.map + ': © OpenStreetMap');
   const zcls = () => { const z = map.getZoom(), m = $('map'); m.classList.toggle('z11', z >= 11); m.classList.toggle('z13', z >= 13); };
   map.on('zoomend', zcls); zcls();
 
   let G;
-  try { G = await (await fetch('geo.json')).json(); } catch (e) { setStatus('Нет данных карты'); return; }
+  try { G = await (await fetch('geo.json')).json(); } catch (e) { setStatus(t.noData); return; }
   const ll = p => p.map(([x, y]) => [y, x]);
   const rnd = L.canvas({ padding: 0.3 });
 
@@ -161,24 +187,24 @@ aside p{margin:0;color:var(--muted);font-size:13px}
       const box = $('list-' + v), by = {};
       for (const [plz, st] of Object.entries(zones)) if (st === v) { const o = plzInfo[plz]?.ot[0] || '—'; (by[o] ??= []).push(plz); }
       const rows = Object.entries(by).sort((a, b) => a[0].localeCompare(b[0], 'de'));
-      box.innerHTML = '<h2>' + (v === 'no' ? 'Не подходит' : 'Под вопросом') + '</h2>' + (rows.length ? rows.map(([o, ps]) =>
-        `<div class="ortrow"><b>${esc(o)}</b>${ps.sort().map(p => `<button class="chip ${v}" data-plz="${p}" title="Показать на карте">${p}</button>`).join('')}</div>`).join('')
-        : '<div class="empty">Пока ничего не отмечено</div>');
+      box.innerHTML = '<h2>' + t[v] + '</h2>' + (rows.length ? rows.map(([o, ps]) =>
+        `<div class="ortrow"><b>${esc(o)}</b>${ps.sort().map(p => `<button class="chip ${v}" data-plz="${p}" title="${t.show}">${p}</button>`).join('')}</div>`).join('')
+        : '<div class="empty">' + t.empty + '</div>');
     }
     for (const b of document.querySelectorAll('.chip')) b.onclick = () => map.flyToBounds(plzLayer[b.dataset.plz].getBounds(), { maxZoom: 14, duration: .6 });
   };
   const apply = () => { for (const [plz, lay] of Object.entries(plzLayer)) lay.setStyle(style(zones[plz])); render(); };
 
   // storage: the bot's file state/zones.json, through the local server tools/karte.mjs (GET/POST zones)
-  const save = () => { clearTimeout(saveTimer); setStatus('Сохраняю…'); saveTimer = setTimeout(async () => {
-    try { const r = await fetch('zones', { method: 'POST', body: JSON.stringify({ plz: zones }) }); setStatus(r.ok ? 'Сохранено' : 'Не сохранилось'); }
-    catch (e) { setStatus('Нет связи с ботом'); }
+  const save = () => { clearTimeout(saveTimer); setStatus(t.saving); saveTimer = setTimeout(async () => {
+    try { const r = await fetch('zones', { method: 'POST', body: JSON.stringify({ plz: zones }) }); setStatus(r.ok ? t.saved : t.notSaved); }
+    catch (e) { setStatus(t.offline); }
   }, 500); };
   function paint(plz) { if (brush) zones[plz] = brush; else delete zones[plz]; lastPainted = plz; plzLayer[plz].setStyle(style(zones[plz])); render(); save(); }
   let lastPainted = null;
 
   render();
-  try { zones = (await (await fetch('zones')).json()).plz || {}; apply(); setStatus('Готово'); }
-  catch (e) { setStatus('Нет связи с ботом'); }
+  try { zones = (await (await fetch('zones')).json()).plz || {}; apply(); setStatus(t.ready); }
+  catch (e) { setStatus(t.offline); }
 })();
 </script>

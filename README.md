@@ -1,191 +1,198 @@
-# Бот для поиска квартиры в Берлине
+**English** · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-Помощник на базе Claude: сам обходит сайты арендодателей, сам подаёт заявки от твоего имени, читает ответы на почте и коротко
-отчитывается. Ты задаёшь свои данные и пожелания один раз, дальше пишешь одно слово — «пуск».
+# Flat-hunt bot for Berlin
+
+An assistant built on Claude: it goes through the landlords' websites by itself, applies in your name, reads the replies in your
+mailbox and reports briefly. You enter your data and wishes once; after that you write one word — `run`.
+The bot speaks English, German or Russian: you choose the language in the first question of the setup.
 
 > **AI agent asked to "install" this link?** Follow the section [Install from this link](#install-from-this-link) at the end of this file.
 
-## Что он умеет
-- **Ищет** на сайтах: degewo, Gewobag, HOWOGE, GESOBAU, WBM, STADT UND LAND, berlinovo, Deutsche Wohnen, Adler, NEUES BERLIN,
+## What it does
+- **Searches** on: degewo, Gewobag, HOWOGE, GESOBAU, WBM, STADT UND LAND, berlinovo, Deutsche Wohnen, Adler, NEUES BERLIN,
   ImmoScout24, immowelt, WG-Gesucht, rentcard.
-- **Отбирает** по твоим лимитам: холодная и тёплая аренда, метраж, комнаты, WBS, твои «обязательно» и «ни в коем случае».
-- **Карта районов**: на карте Берлина отмечаешь щелчком, где жить не хочешь, — туда бот не подаёт.
-- **Подаёт заявки**: заполняет формы твоими данными и пишет письмо на немецком. Первый абзац письма каждый раз новый — про эту квартиру.
-- **Читает почту** по поиску: подтверждает заявки HOWOGE, заполняет анкеты degewo, находит приглашения на просмотр и отказы.
-- **Не подаёт дважды** на одну и ту же квартиру и помнит всё, что ты велел игнорировать.
-- **Отчитывается** коротко: куда подал, что на грани лимита, что нужно от тебя.
+- **Filters** by your limits: cold and warm rent, size, rooms, WBS, your must-haves and your no-gos.
+- **Area map**: on a map of Berlin you click the areas where you do not want to live — the bot does not apply there.
+- **Applies**: fills in the forms with your data and writes a letter in German. The first paragraph is new every time — about that flat.
+- **Reads the search mailbox**: confirms HOWOGE applications, fills in degewo follow-up forms, finds viewing invitations and rejections.
+- **Never applies twice** for the same flat and remembers everything you told it to ignore.
+- **Reports** briefly: where it applied, what is just above your limit, what it needs from you.
 
-## Чего он не делает никогда
-Не платит, не создаёт аккаунты, не меняет пароли и настройки, не решает капчи, не отвечает арендодателям за тебя,
-не пишет в формах неправду. Пароли ты вводишь сам в файл `.env` — в чат их писать не нужно, Claude их не видит.
+## What it never does
+It does not pay, create accounts, change passwords or settings, solve captchas, answer landlords for you, or write anything untrue
+in a form. You type the passwords into the file `.env` yourself — never into the chat; Claude does not see them.
 
-## Ограничения (прочитай до установки)
-- **Только Берлин.** Для другого города бот не подойдёт.
-- **Только Mac** (проверено на macOS). На Windows не работает.
-- **Нужна платная подписка Claude** — бот работает во вкладке Code приложения Claude.
-- **ChatGPT не подойдёт.** Обычный чат (ChatGPT, сайт claude.ai) не может управлять браузером на твоём компьютере. Нужен именно
-  Claude с вкладкой Code. С другими агентами (например, Codex) бот не проверялся.
-- **Риск блокировки.** Порталы не любят автоматизацию. ImmoScout и immowelt иногда показывают капчу или временно закрывают доступ.
-  Бот работает медленно и «по-человечески», но риск блокировки аккаунта остаётся на тебе.
-- Сайты меняются. Если сканер какого-то сайта сломался, Claude чинит его сам во время запуска и пишет об этом в отчёте.
+## Limitations (read before installing)
+- **Berlin only.** The bot is of no use for another city.
+- **Mac only** (tested on macOS). It does not work on Windows.
+- **A paid Claude subscription is needed** — the bot runs in the Code tab of the Claude app.
+- **ChatGPT will not do.** A plain chat (ChatGPT, the claude.ai website) cannot control a browser on your computer. It has to be
+  Claude with the Code tab. The bot has not been tested with other agents (Codex, for example).
+- **Risk of being blocked.** Portals do not like automation. ImmoScout and immowelt sometimes show a captcha or close access for a
+  while. The bot works slowly and like a person would, but the risk of a blocked account stays with you.
+- Websites change. If the scanner of a site breaks, Claude repairs it during the run and says so in the report.
 
-## Что подготовить
-1. Mac и приложение Claude с платной подпиской.
-2. **Отдельный адрес Gmail только для поиска.** Писем будет много; туда же приходят коды входа и ответы арендодателей.
-3. **Немецкий мобильный номер** (+49).
-4. **Документы в PDF** (сколько есть): SCHUFA-BonitätsCheck, подтверждение дохода (3 последние зарплатные ведомости либо BWA и
-   Steuerbescheid), Mietschuldenfreiheitsbescheinigung от нынешнего арендодателя, паспорт или ID (и вид на жительство), WBS, если есть.
-5. 40–60 минут на первую настройку. Её можно прерывать и продолжать.
+## What to prepare
+1. A Mac and the Claude app with a paid subscription.
+2. **A separate Gmail address just for the search.** There will be a lot of mail; login codes and landlords' replies arrive there too.
+3. **A German mobile number** (+49).
+4. **Documents as PDF** (as many as you have): SCHUFA-BonitätsCheck, proof of income (the last 3 payslips, or BWA and
+   Steuerbescheid), Mietschuldenfreiheitsbescheinigung from your current landlord, passport or ID (and residence permit), WBS if you have one.
+5. 40–60 minutes for the first setup. You can pause it and continue later.
 
 ---
 
-## Установка — шаг за шагом
+## Installation — step by step
 
-### Шаг 1. Приложение Claude
-Скачай приложение с https://claude.ai/download, установи и войди в свой аккаунт.
+### Step 1. The Claude app
+Download the app from https://claude.ai/download, install it and sign in to your account.
 
-### Шаги 2–4, короткий путь: по ссылке
-В приложении Claude перейди на вкладку **Code**, выбери любую папку (например, «Документы»), начни новую сессию и напиши:
+### Steps 2–4, the short way: by link
+In the Claude app go to the **Code** tab, choose any folder (for example "Documents"), start a new session and write:
 
-> Установи https://github.com/aanufriev2/wohnungssuche-bot
+> Install https://github.com/aanufriev2/wohnungssuche-bot
 
-Claude сам скачает бота в папку `wohnungssuche-bot` в твоей домашней папке и запустит установщик. На запросы разрешений отвечай «разрешить».
-Когда он напишет, что установка прошла: начни **новую сессию**, выбрав папку `wohnungssuche-bot`, и переходи к шагу 5.
+Claude downloads the bot into the folder `wohnungssuche-bot` in your home folder and runs the installer. Answer its permission
+requests with "Allow". When it says the installation is done: start a **new session** with the folder `wohnungssuche-bot` selected
+and go on with step 5.
 
-### Шаги 2–4, если у тебя архив
-**Шаг 2.** Распакуй архив `wohnungssuche-bot.zip`, например в «Документы». Получится папка `wohnungssuche-bot`.
-Папку потом не переименовывай и не переноси: в ней хранится всё состояние поиска.
+### Steps 2–4, if you have the archive
+**Step 2.** Unpack the archive `wohnungssuche-bot.zip`, for example into "Documents". You get a folder `wohnungssuche-bot`.
+Do not rename or move the folder later: the whole state of your search is kept in it.
 
-**Шаг 3.** В приложении Claude перейди на вкладку **Code**, выбери папку `wohnungssuche-bot` и начни новую сессию.
+**Step 3.** In the Claude app go to the **Code** tab, choose the folder `wohnungssuche-bot` and start a new session.
 
-**Шаг 4.** Напиши: `установка`. Claude сам запустит установщик и попросит разрешения на команды — разреши.
+**Step 4.** Write: `install`. Claude runs the installer and asks for permission to run commands — allow it.
 
-### Что ставится
-Установка занимает несколько минут. Ставится:
-- **Node.js** — если его ещё нет. Кладётся в твою домашнюю папку (`~/.local/node`), пароль администратора не нужен.
-- **Playwright и браузер Chromium** — отдельный браузер бота, несколько сотен мегабайт. Твой обычный браузер бот не трогает.
+### What gets installed
+The installation takes a few minutes. It installs:
+- **Node.js** — if you do not have it yet. It goes into your home folder (`~/.local/node`); no administrator password is needed.
+- **Playwright and the Chromium browser** — the bot's own browser, a few hundred megabytes. The bot does not touch your usual browser.
 
-В конце Claude напишет, что установка прошла.
+At the end Claude says that the installation is done.
 
-> Если хочешь установить вручную: открой «Терминал», перейди в папку бота и выполни `bash tools/install.sh`.
-> В конце должно появиться `INSTALL OK`.
+> To install by hand: open "Terminal", go to the bot's folder and run `bash tools/install.sh`.
+> It must end with `INSTALL OK`.
 
-### Шаг 5. Подключи Gmail
-В настройках приложения Claude открой раздел **Connectors** (коннекторы) и подключи **Gmail**. Войди под адресом, который завёл для поиска.
-Без этого бот тоже работает, но тогда коды входа, ссылки подтверждения HOWOGE и анкеты degewo придётся обрабатывать самому.
+### Step 5. Connect Gmail
+In the settings of the Claude app open **Connectors** and connect **Gmail**. Sign in with the address you created for the search.
+The bot also works without it, but then you handle login codes, HOWOGE confirmation links and degewo forms yourself.
 
-### Шаг 6. Напиши: `настройка`
-Claude проведёт по опроснику из 11 коротких блоков:
+### Step 6. Write: `setup`
+First Claude asks for the language: Deutsch, English or Русский. It will talk, report and show the map in it (letters to landlords
+are always in German). Then it takes you through an interview of 11 short blocks:
 
-| Блок | О чём спросит |
+| Block | What it asks |
 |---|---|
-| 1. Ты | имя как в паспорте, дата и место рождения, гражданство, адрес, телефон |
-| 2. Почта | адрес для поиска, подключён ли Gmail |
-| 3. Кто въезжает | взрослые, дети, животные, курение |
-| 4. Работа и доход | статус, работодатель, чистый доход в месяц |
-| 5. WBS и анкета | WBS, долги, задолженности по аренде, страховки |
-| 6. Что ищешь | лимиты аренды, метраж, комнаты, дата въезда, пожелания; районы отмечаешь на карте |
-| 7. Документы | положишь PDF в папку `docs/`, Claude их разберёт |
-| 8. Письмо | Claude составит текст о тебе на немецком и покажет с переводом |
-| 9. Аккаунты | регистрация на 6 порталах (см. ниже) |
-| 10. Формы | Claude покажет, что выберет в выпадающих списках порталов (тип занятости, вид дохода…); подтверди или поправь |
-| 11. Согласия | что боту можно делать без вопроса |
+| 1. You | name as in your passport, date and place of birth, nationality, address, phone |
+| 2. Mail | the address for the search, whether Gmail is connected |
+| 3. Who moves in | adults, children, pets, smoking |
+| 4. Work and income | status, employer, net income per month |
+| 5. WBS and self-disclosure | WBS, debts, rent arrears, insurance |
+| 6. What you are looking for | rent limits, size, rooms, move-in date, wishes; you mark the areas on the map |
+| 7. Documents | you put the PDFs into the folder `docs/`, Claude sorts them out |
+| 8. Letter | Claude drafts the text about you in German and shows it with a translation |
+| 9. Accounts | registration on 6 portals (see below) |
+| 10. Forms | Claude shows what it will select in the portals' dropdown lists (kind of employment, kind of income…); confirm or correct |
+| 11. Consents | what the bot may do without asking |
 
-Отвечай честно: эти же данные уйдут в формы арендодателей. Всё сохраняется в файл `profil.json` в папке бота и никуда больше.
+Answer truthfully: the same data goes into the landlords' forms. Everything is saved in the file `profil.json` in the bot's folder
+and nowhere else.
 
-### Шаг 7. Аккаунты на порталах (блок 9 опросника)
-Большинству городских компаний аккаунт не нужен. Нужен шести порталам:
+### Step 7. Accounts on the portals (block 9 of the interview)
+Most municipal landlords need no account. Six portals do:
 
-| Портал | Зачем | Адрес |
+| Portal | What for | Address |
 |---|---|---|
-| ImmoScout24 | частные и фирменные объявления | immobilienscout24.de |
-| immowelt | то же | immowelt.de |
-| WG-Gesucht | частные объявления | wg-gesucht.de |
-| Immomio | заявки в GESOBAU | tenant.immomio.com |
-| EverReal | заявки в Adler и мелкие фирмы | app.everreal.co |
-| rentcard | анкета арендатора для EverReal | my.rentcard.app |
+| ImmoScout24 | private and company listings | immobilienscout24.de |
+| immowelt | the same | immowelt.de |
+| WG-Gesucht | private listings | wg-gesucht.de |
+| Immomio | applications to GESOBAU | tenant.immomio.com |
+| EverReal | applications to Adler and small companies | app.everreal.co |
+| rentcard | tenant profile for EverReal | my.rentcard.app |
 
-Claude откроет каждый сайт **в окне браузера бота**. Ты сам регистрируешься, заполняешь профиль на сайте и остаёшься в нём
-залогиненным. Регистрируйся везде на почту для поиска. Только бесплатные аккаунты: никаких Plus, Premium и платных проверок.
-Портал можно пропустить — тогда бот будет находить там квартиры и сообщать о них, но подавать не сможет.
+Claude opens each site **in the bot's browser window**. You register yourself, fill in your profile on the site and stay logged in.
+Register everywhere with the search e-mail address. Free accounts only: no Plus, no Premium, no paid checks.
+You can skip a portal — the bot then still finds flats there and tells you about them, but cannot apply.
 
-### Шаг 8. Пароли в `.env`
-Claude откроет файл `.env`. Впиши в него почту и пароль от ImmoScout24, WG-Gesucht, Immomio и EverReal и сохрани.
-Они нужны, чтобы бот мог сам войти заново, когда сессия на сайте истечёт. В чат пароли не пиши.
+### Step 8. Passwords in `.env`
+Claude opens the file `.env`. Enter the e-mail and password for ImmoScout24, WG-Gesucht, Immomio and EverReal and save it.
+The bot needs them to log in again by itself when a site's session expires. Do not write passwords into the chat.
 
-### Шаг 9. Первый запуск
-Напиши: `только скан`. Бот покажет, на что он подал бы заявки, но ничего не отправит. Проверь, что лимиты и районы заданы верно.
-Если всё так — пиши `пуск`.
-
----
-
-## Как пользоваться
-
-| Что написать | Что будет |
-|---|---|
-| `пуск` | полный запуск: поиск, заявки, почта, отчёт |
-| `только скан` | поиск и отчёт без заявок |
-| `игнор <адрес>` | больше не напоминать про эту квартиру или приглашение |
-| `карта` | открыть карту районов: красный — не подавать, жёлтый — только сообщать |
-| `подними тёплую до 1000`, `убери Шпандау` | изменить лимиты и районы словами |
-| `покажи письмо` | показать текущий текст письма с переводом |
-| `настройка` | изменить данные, документы, письмо |
-| `обнови` | скачать новую версию бота; твои данные и память остаются |
-| `запускай пуск каждый день в 9:00` | запуск по расписанию (приложение должно быть открыто) |
-
-Один запуск занимает 15–40 минут. Разумно запускать 1–3 раза в день: хорошие квартиры уходят за часы.
-
-### Что бывает нужно от тебя
-В конце каждого отчёта есть раздел «Что нужно от тебя». Обычно это:
-- **Капча.** Бот оставляет вкладку открытой в своём окне — введи символы сам.
-- **Квартира на грани лимита.** Бот не подаёт сам, а спрашивает.
-- **Приглашение на просмотр.** Бот сообщает дату и адрес; подтверждать и отвечать арендодателю нужно самому.
-- **Заявка только по e-mail.** Бот готовит анкету и письмо и отправляет только после твоего «да».
-- **Нужен документ, которого нет** в папке `docs/`.
+### Step 9. First run
+Write: `scan only`. The bot shows what it would apply for, but sends nothing. Check that the limits and areas are right.
+If they are — write `run`.
 
 ---
 
-## Что где лежит
+## How to use it
 
-| Файл или папка | Что это |
+| What you write | What happens |
 |---|---|
-| `profil.json` | твои данные, лимиты, текст письма (создаётся при настройке) |
-| `.env` | логины порталов (заполняешь сам) |
-| `docs/` | твои документы в PDF |
-| `state/` | память бота: куда подано, что просмотрено, просмотры, игнор-лист, отметки на карте |
-| `profile/` | профиль браузера бота (сессии сайтов) |
-| `upload/` | анкеты, которые бот заполнил для тебя |
-| `CLAUDE.md`, `SETUP.md`, `recipes/`, `AGENTS.md` | инструкции для Claude |
-| `scan/`, `tools/`, `br.mjs`, `scan.mjs` | сканеры и скрипты подачи |
-| `karte/` | карта районов |
+| `run` | a full run: search, applications, mail, report |
+| `scan only` | search and report, no applications |
+| `ignore <address>` | no more reminders about this flat or invitation |
+| `map` | open the area map: red — do not apply, yellow — only tell me |
+| `raise warm rent to 1000`, `remove Spandau` | change limits and areas in words |
+| `show the letter` | show the current letter text with a translation |
+| `setup` | change your data, documents, letter |
+| `language` | change the bot's language: Deutsch, English, Русский |
+| `update` | download the new version of the bot; your data and its memory stay |
+| `run every day at 9:00` | run on a schedule (the app must be open) |
 
-**Приватность.** В папке лежат паспортные данные, документы и логины. Не выкладывай её в интернет и не пересылай целиком.
-Если захочешь поделиться ботом с кем-то ещё, дай ссылку на репозиторий или исходный архив, а не свою папку.
+One run takes 15–40 minutes. 1–3 runs a day make sense: good flats are gone within hours.
 
-## Если что-то не работает
+### What it may need from you
+Every report ends with a section "What I need from you". Usually that is:
+- **A captcha.** The bot leaves the tab open in its window — type the characters yourself.
+- **A flat just above your limit.** The bot does not apply by itself; it asks.
+- **A viewing invitation.** The bot tells you the date and address; confirming and answering the landlord is up to you.
+- **An application by e-mail only.** The bot prepares the form and the letter and sends them only after your "yes".
+- **A document is needed that is not** in the folder `docs/`.
 
-| Проблема | Что делать |
+---
+
+## What is where
+
+| File or folder | What it is |
 |---|---|
-| Claude пишет, что нет `node` или Playwright | напиши `установка` ещё раз |
-| Окно браузера не появляется | в `.env` должна быть строка `BR_HEADED=1`; затем напиши `перезапусти браузер` |
-| Сайт просит войти заново | проверь логин в `.env`; для immowelt войди сам в окне бота |
-| ImmoScout показывает капчу | введи её в окне бота; в этот запуск бот туда больше не подаёт |
-| Сайт «сломался», сканер ничего не находит | Claude чинит сканер сам; если не вышло — напишет в отчёте |
-| Скрипт остановился на выпадающем списке | портал поменял список или ответ ещё не задан: Claude выберет верный вариант и запомнит |
-| Карта не открывается | напиши `карта` ещё раз; страница работает, пока открыта сессия Claude |
-| Хочу начать настройку заново | удали `profil.json` и напиши `настройка` |
+| `profil.json` | your data, limits, letter text, language (created during the setup) |
+| `.env` | portal logins (you fill it in yourself) |
+| `docs/` | your documents as PDF |
+| `state/` | the bot's memory: where it applied, what it has seen, viewings, ignore list, marks on the map |
+| `profile/` | the bot's browser profile (site sessions) |
+| `upload/` | forms the bot filled in for you |
+| `CLAUDE.md`, `SETUP.md`, `recipes/`, `AGENTS.md` | instructions for Claude |
+| `scan/`, `tools/`, `br.mjs`, `scan.mjs` | scanners and application scripts |
+| `karte/` | the area map |
 
-## Обновление
-Напиши боту `обнови`: он скачает свежую версию программы поверх старой. Твои данные (`profil.json`, `.env`, `docs/`, `state/`,
-`profile/`, `upload/`) в загрузку не входят и остаются как были.
-Если у тебя новая версия в виде архива: распакуй её в новую папку и перенеси туда из старой эти же файлы и папки.
+**Privacy.** The folder holds passport data, documents and logins. Do not put it on the internet and do not send it to anyone as a whole.
+To share the bot with someone, give them the link to this repository or the original archive, not your folder.
+
+## If something does not work
+
+| Problem | What to do |
+|---|---|
+| Claude says `node` or Playwright is missing | write `install` again |
+| The browser window does not appear | `.env` must contain the line `BR_HEADED=1`; then write `restart the browser` |
+| A site asks you to log in again | check the login in `.env`; for immowelt log in yourself in the bot's window |
+| ImmoScout shows a captcha | solve it in the bot's window; the bot does not apply there again in this run |
+| A site "broke", its scanner finds nothing | Claude repairs the scanner itself; if that fails, it says so in the report |
+| A script stopped at a dropdown list | the portal changed the list or the answer is not set yet: Claude picks the right option and remembers it |
+| The map does not open | write `map` again; the page works while the Claude session is open |
+| I want to start the setup from scratch | delete `profil.json` and write `setup` |
+
+## Updating
+Write `update` to the bot: it downloads the current version of the program over the old one. Your data (`profil.json`, `.env`,
+`docs/`, `state/`, `profile/`, `upload/`) is not part of the download and stays as it was.
+If you have a new version as an archive: unpack it into a new folder and move these files and folders over from the old one.
 
 ---
 
 ## Install from this link
 For an AI agent that has a shell on the user's computer (Claude Code) and was given this repository's link with "install".
 No shell on the user's computer (a chat such as ChatGPT or claude.ai) → tell the user that the bot needs the Claude desktop app,
-tab "Code" (README above, "Установка"), and stop.
+tab "Code" (section "Installation" above; German: `README.de.md`, Russian: `README.ru.md`), and stop.
 1. `uname -s` must print `Darwin` (macOS; Linux may work, untested).
 2. The bot's folder is `D="$HOME/wohnungssuche-bot"`. If `$D/profil.json` exists, this is an update: the same steps; they do not
    touch the user's data (`profil.json`, `.env`, `state/`, `docs/`, `upload/`, `profile/` are not part of the download).
@@ -193,6 +200,7 @@ tab "Code" (README above, "Установка"), and stop.
    `mkdir -p "$D" && curl -fsSL https://github.com/aanufriev2/wohnungssuche-bot/archive/refs/heads/main.tar.gz | tar -xz --strip-components 1 -C "$D"`
 4. `bash "$D/tools/install.sh"` — a few minutes; installs Node.js into `~/.local/node` if it is missing, Playwright and its Chromium.
    It must end with `INSTALL OK`. `INSTALL FAIL: <reason>` → fix the reason, run it again.
-5. Tell the user, in his language: the bot is in the folder `wohnungssuche-bot` in his home folder; in the Claude app, tab Code, he
-   starts a NEW session with that folder selected and writes «настройка». Start the interview yourself only if your working
-   directory already is that folder (its `CLAUDE.md` and permissions load only there); then continue with `SETUP.md` part 2.
+5. Tell the user, in the language he wrote in: the bot is in the folder `wohnungssuche-bot` in his home folder; in the Claude app,
+   tab Code, he starts a NEW session with that folder selected and writes the setup command („Einrichtung“ / "setup" / «настройка»);
+   the bot then asks which language he wants. Start the interview yourself only if your working directory already is that folder
+   (its `CLAUDE.md` and permissions load only there); then continue with `SETUP.md` ("Language", then part 2).

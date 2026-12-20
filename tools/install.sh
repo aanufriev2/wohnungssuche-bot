@@ -1,6 +1,6 @@
 #!/bin/bash
 # One-time install (macOS, Linux): Node.js if missing (official build into ~/.local/node — no admin password), Playwright + its
-# Chromium, .env, folders, browser self-test. Run by Claude on «установка» (SETUP.md) or by hand: bash tools/install.sh
+# Chromium, .env, folders, browser self-test. Run by Claude on "install" (SETUP.md) or by hand: bash tools/install.sh
 # Safe to run again. Ends with "INSTALL OK" or "INSTALL FAIL: <reason>".
 cd "$(dirname "$0")/.." || exit 1
 fail(){ echo "INSTALL FAIL: $*"; exit 1; }
