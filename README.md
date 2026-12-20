@@ -25,7 +25,10 @@ in a form. You type the passwords into the file `.env` yourself — never into t
 ## Limitations (read before installing)
 - **Berlin only.** The bot is of no use for another city.
 - **Mac only** (tested on macOS). It does not work on Windows.
-- **A paid Claude subscription is needed** — the bot runs in the Code tab of the Claude app.
+- **A paid Claude plan is needed, Pro at least.** The bot runs in the Code tab of the Claude app, and the free plan does not include it.
+  You can take Pro just for the time of your search and cancel it afterwards. Plans: https://claude.com/pricing
+- **Plan limits.** One run is 15–40 minutes of work for Claude and uses a noticeable part of your limit. If Pro is not enough for
+  several runs a day, run less often or switch to Max.
 - **ChatGPT will not do.** A plain chat (ChatGPT, the claude.ai website) cannot control a browser on your computer. It has to be
   Claude with the Code tab. The bot has not been tested with other agents (Codex, for example).
 - **Risk of being blocked.** Portals do not like automation. ImmoScout and immowelt sometimes show a captcha or close access for a
@@ -33,7 +36,7 @@ in a form. You type the passwords into the file `.env` yourself — never into t
 - Websites change. If the scanner of a site breaks, Claude repairs it during the run and says so in the report.
 
 ## What to prepare
-1. A Mac and the Claude app with a paid subscription.
+1. A Mac and the Claude app with the Pro plan or higher (the free plan is not enough).
 2. **A separate Gmail address just for the search.** There will be a lot of mail; login codes and landlords' replies arrive there too.
 3. **A German mobile number** (+49).
 4. **Documents as PDF** (as many as you have): SCHUFA-BonitätsCheck, proof of income (the last 3 payslips, or BWA and
@@ -46,6 +49,7 @@ in a form. You type the passwords into the file `.env` yourself — never into t
 
 ### Step 1. The Claude app
 Download the app from https://claude.ai/download, install it and sign in to your account.
+Get the Pro plan or higher: the Code tab does not work without it.
 
 ### Steps 2–4, the short way: by link
 In the Claude app go to the **Code** tab, choose any folder (for example "Documents"), start a new session and write:
@@ -173,6 +177,8 @@ To share the bot with someone, give them the link to this repository or the orig
 
 | Problem | What to do |
 |---|---|
+| The Code tab is unavailable or asks for a subscription | you need the Pro plan or higher; the bot does not work on the free plan |
+| Claude says the usage limit is reached | wait until the limit resets; run less often or switch to Max |
 | Claude says `node` or Playwright is missing | write `install` again |
 | The browser window does not appear | `.env` must contain the line `BR_HEADED=1`; then write `restart the browser` |
 | A site asks you to log in again | check the login in `.env`; for immowelt log in yourself in the bot's window |

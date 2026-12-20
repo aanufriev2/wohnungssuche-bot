@@ -24,7 +24,10 @@ Claude sieht sie nicht.
 ## Einschränkungen (vor der Installation lesen)
 - **Nur Berlin.** Für eine andere Stadt taugt der Bot nicht.
 - **Nur Mac** (getestet unter macOS). Unter Windows läuft er nicht.
-- **Ein bezahltes Claude-Abo ist nötig** – der Bot läuft im Tab „Code“ der Claude-App.
+- **Ein bezahlter Claude-Plan ist nötig, mindestens Pro.** Der Bot läuft im Tab „Code“ der Claude-App, und der ist im kostenlosen Plan
+  nicht enthalten. Pro kannst du nur für die Zeit der Suche buchen und danach kündigen. Pläne: https://claude.com/pricing
+- **Limits des Plans.** Ein Lauf bedeutet 15–40 Minuten Arbeit für Claude und verbraucht einen spürbaren Teil deines Limits. Reicht Pro
+  nicht für mehrere Läufe am Tag, starte seltener oder wechsle zu Max.
 - **ChatGPT geht nicht.** Ein normaler Chat (ChatGPT, die Website claude.ai) kann keinen Browser auf deinem Rechner steuern. Es muss
   Claude mit dem Tab „Code“ sein. Mit anderen Agenten (zum Beispiel Codex) wurde der Bot nicht getestet.
 - **Sperr-Risiko.** Portale mögen keine Automatisierung. ImmoScout und immowelt zeigen manchmal ein Captcha oder sperren den Zugang
@@ -32,7 +35,7 @@ Claude sieht sie nicht.
 - Websites ändern sich. Fällt der Scanner einer Seite aus, repariert Claude ihn während des Laufs und schreibt das in den Bericht.
 
 ## Was du vorbereitest
-1. Einen Mac und die Claude-App mit bezahltem Abo.
+1. Einen Mac und die Claude-App mit dem Plan Pro oder höher (der kostenlose Plan reicht nicht).
 2. **Eine eigene Gmail-Adresse nur für die Suche.** Es kommt viel Post; auch Login-Codes und Antworten der Vermieter landen dort.
 3. **Eine deutsche Handynummer** (+49).
 4. **Unterlagen als PDF** (so viele du hast): SCHUFA-BonitätsCheck, Einkommensnachweis (die letzten 3 Gehaltsabrechnungen oder BWA
@@ -45,6 +48,7 @@ Claude sieht sie nicht.
 
 ### Schritt 1. Die Claude-App
 Lade die App von https://claude.ai/download, installiere sie und melde dich an.
+Buche den Plan Pro oder höher: Ohne ihn funktioniert der Tab „Code“ nicht.
 
 ### Schritte 2–4, der kurze Weg: per Link
 Wechsle in der Claude-App in den Tab **Code**, wähle einen beliebigen Ordner (zum Beispiel „Dokumente“), starte eine neue Sitzung und schreib:
@@ -174,6 +178,8 @@ Wenn du den Bot weitergeben möchtest, gib den Link zu diesem Repository oder da
 
 | Problem | Was tun |
 |---|---|
+| Der Tab „Code“ ist nicht verfügbar oder verlangt ein Abo | du brauchst den Plan Pro oder höher; im kostenlosen Plan läuft der Bot nicht |
+| Claude schreibt, dass das Nutzungslimit erreicht ist | warte, bis sich das Limit erneuert; starte seltener oder wechsle zu Max |
 | Claude schreibt, dass `node` oder Playwright fehlt | schreib noch einmal `Installation` |
 | Das Browserfenster erscheint nicht | in `.env` muss die Zeile `BR_HEADED=1` stehen; schreib dann `Browser neu starten` |
 | Eine Seite verlangt eine neue Anmeldung | prüfe den Login in `.env`; bei immowelt melde dich selbst im Fenster des Bots an |
