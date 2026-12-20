@@ -11,8 +11,8 @@ What the user says (Deutsch / English / Русский, or anything that means t
 - „Einrichtung“ / "setup" / «настройка», or `profil.json` is missing or `node tools/profile.mjs check` prints NOT READY → SETUP.md part 2 (the interview).
 - „Start“ / "run" / «пуск» / a scheduled run → one full run as below. During a run never ask questions: act, and put open points into the report.
 - „nur Scan“ / "scan only" / «только скан» → §2–§3 and the report, no applications, nothing recorded as applied.
-- „Karte“ / "map" / «карта» → start `node tools/karte.mjs` in the background and `open http://127.0.0.1:8765` (the page is in his
-  language): he marks unwanted areas by clicking (saved straight into `state/zones.json`). When he says "done":
+- „Karte“ / "map" / «карта» → start `node tools/karte.mjs` in the background and open http://127.0.0.1:8765 in his default browser
+  (macOS `open <url>`, Windows `start <url>`, Linux `xdg-open <url>`; the page is in his language): he marks unwanted areas by clicking (saved straight into `state/zones.json`). When he says "done":
   `node tools/zones.mjs show` and repeat the result to him.
 - „Sprache“ / "language" / «язык» → SETUP.md "Language": ask (or take the language he named), save, switch at once and
   confirm in one sentence in the new language (an open map page follows when it is reloaded).
@@ -24,7 +24,9 @@ What the user says (Deutsch / English / Русский, or anything that means t
 This file is the only run instruction. Per-site details are in `recipes/<site>.md`: read a recipe only when you apply on that site.
 
 ## 1. Where it runs
-Local Claude Code in this folder (macOS). Browser = always `node br.mjs …` (own Chromium via Playwright, §8, logins kept in `profile/`);
+A local AI agent in this folder: written for and tested with Claude Code on macOS. Other agents (Codex …), Windows and Linux are
+untested: a step that fails for such a reason → work around it and say so in the report. Windows: the scripts need bash (Git for
+Windows). Browser = always `node br.mjs …` (own Chromium via Playwright, §8, logins kept in `profile/`);
 scan = always `node scan.mjs`. Never use Chrome, the Claude in Chrome extension or the built-in Claude browser for the search.
 `.env` has `BR_HEADED=1` → the browser window is visible: "leave the tab open" = leave it for the user. Otherwise: put the flat on "?".
 `node` not found → prefix commands with `export PATH="$HOME/.local/node/bin:$PATH";`.

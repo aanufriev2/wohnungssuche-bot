@@ -2,7 +2,7 @@
 
 # Bot für die Wohnungssuche in Berlin
 
-Ein Assistent auf Basis von Claude: Er geht die Seiten der Vermieter selbst durch, bewirbt sich in deinem Namen, liest die Antworten
+Ein Assistent, gebaut und getestet mit Claude: Er geht die Seiten der Vermieter selbst durch, bewirbt sich in deinem Namen, liest die Antworten
 in deinem Postfach und berichtet kurz. Du gibst deine Daten und Wünsche einmal ein, danach schreibst du nur noch ein Wort: `Start`.
 Der Bot spricht Deutsch, Englisch oder Russisch: Die Sprache wählst du in der ersten Frage der Einrichtung.
 
@@ -23,19 +23,23 @@ Claude sieht sie nicht.
 
 ## Einschränkungen (vor der Installation lesen)
 - **Nur Berlin.** Für eine andere Stadt taugt der Bot nicht.
-- **Nur Mac** (getestet unter macOS). Unter Windows läuft er nicht.
-- **Ein bezahlter Claude-Plan ist nötig, mindestens Pro.** Der Bot läuft im Tab „Code“ der Claude-App, und der ist im kostenlosen Plan
-  nicht enthalten. Pro kannst du nur für die Zeit der Suche buchen und danach kündigen. Pläne: https://claude.com/pricing
-- **Limits des Plans.** Ein Lauf bedeutet 15–40 Minuten Arbeit für Claude und verbraucht einen spürbaren Teil deines Limits. Reicht Pro
-  nicht für mehrere Läufe am Tag, starte seltener oder wechsle zu Max.
-- **ChatGPT geht nicht.** Ein normaler Chat (ChatGPT, die Website claude.ai) kann keinen Browser auf deinem Rechner steuern. Es muss
-  Claude mit dem Tab „Code“ sein. Mit anderen Agenten (zum Beispiel Codex) wurde der Bot nicht getestet.
+- **Nur auf dem Mac getestet.** Unter Windows und Linux sollte der Bot ebenfalls laufen, aber das hat noch niemand ausprobiert:
+  Rechne mit Ecken und Kanten. Windows braucht zusätzlich Git for Windows (https://git-scm.com/download/win).
+- **Du brauchst einen KI-Agenten, der auf deinem eigenen Rechner arbeitet** – einen von zweien:
+  - **Claude**, Plan Pro oder höher (Tab „Code“ der Claude-App). Damit wurde der Bot gebaut und getestet. Im kostenlosen Plan fehlt
+    der Tab „Code“.
+  - **ChatGPT**, Plan Plus oder höher (die Codex-App). Nicht getestet: Es kann schlechter oder gar nicht funktionieren.
+
+  Ein normales Chatfenster (chatgpt.com, claude.ai) reicht nicht: Es kann keine Programme und keinen Browser auf deinem Rechner starten.
+- **Limits des Plans.** Ein Lauf bedeutet 15–40 Minuten Arbeit für den Agenten und verbraucht einen spürbaren Teil deines Limits.
+  Reicht es nicht für mehrere Läufe am Tag, starte seltener oder nimm einen höheren Plan. Den bezahlten Plan kannst du nur für die
+  Zeit der Suche buchen. Claude-Pläne: https://claude.com/pricing
 - **Sperr-Risiko.** Portale mögen keine Automatisierung. ImmoScout und immowelt zeigen manchmal ein Captcha oder sperren den Zugang
   vorübergehend. Der Bot arbeitet langsam und wie ein Mensch, aber das Risiko einer Kontosperre trägst du.
 - Websites ändern sich. Fällt der Scanner einer Seite aus, repariert Claude ihn während des Laufs und schreibt das in den Bericht.
 
 ## Was du vorbereitest
-1. Einen Mac und die Claude-App mit dem Plan Pro oder höher (der kostenlose Plan reicht nicht).
+1. Einen Rechner (getestet auf dem Mac) und Claude mit dem Plan Pro oder höher – oder ChatGPT Plus oder höher mit der Codex-App (nicht getestet).
 2. **Eine eigene Gmail-Adresse nur für die Suche.** Es kommt viel Post; auch Login-Codes und Antworten der Vermieter landen dort.
 3. **Eine deutsche Handynummer** (+49).
 4. **Unterlagen als PDF** (so viele du hast): SCHUFA-BonitätsCheck, Einkommensnachweis (die letzten 3 Gehaltsabrechnungen oder BWA
@@ -66,6 +70,12 @@ Benenne den Ordner später nicht um und verschiebe ihn nicht: Darin liegt der ge
 **Schritt 3.** Wechsle in der Claude-App in den Tab **Code**, wähle den Ordner `wohnungssuche-bot` und starte eine neue Sitzung.
 
 **Schritt 4.** Schreib: `Installation`. Claude startet das Installationsprogramm und bittet um Erlaubnis für Befehle – erlaube sie.
+
+### Mit ChatGPT statt Claude (nicht getestet)
+Installiere die Codex-App (https://developers.openai.com/codex/app) und melde dich mit deinem ChatGPT-Konto an (Plus oder höher). Wähle einen beliebigen Ordner
+und schreib dieselbe Zeile: `Installiere https://github.com/aanufriev2/wohnungssuche-bot`. Öffne danach den Ordner `wohnungssuche-bot` als Projekt und schreib `Einrichtung`.
+Die Schritte unten beschreiben die Claude-App: In Codex heißen die Schaltflächen anders, und die E-Mail-Schritte funktionieren
+nur, wenn Codex Zugriff auf dein Gmail hat. Sag der Person, von der du den Bot hast, wie es gelaufen ist.
 
 ### Was installiert wird
 Die Installation dauert ein paar Minuten. Installiert wird:
@@ -178,7 +188,7 @@ Wenn du den Bot weitergeben möchtest, gib den Link zu diesem Repository oder da
 
 | Problem | Was tun |
 |---|---|
-| Der Tab „Code“ ist nicht verfügbar oder verlangt ein Abo | du brauchst den Plan Pro oder höher; im kostenlosen Plan läuft der Bot nicht |
+| Der Tab „Code“ ist nicht verfügbar oder verlangt ein Abo | Claude braucht den Plan Pro oder höher; im kostenlosen Plan läuft der Bot nicht |
 | Claude schreibt, dass das Nutzungslimit erreicht ist | warte, bis sich das Limit erneuert; starte seltener oder wechsle zu Max |
 | Claude schreibt, dass `node` oder Playwright fehlt | schreib noch einmal `Installation` |
 | Das Browserfenster erscheint nicht | in `.env` muss die Zeile `BR_HEADED=1` stehen; schreib dann `Browser neu starten` |

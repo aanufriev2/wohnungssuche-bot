@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-time install (macOS, Linux): Node.js if missing (official build into ~/.local/node — no admin password), Playwright + its
+# One-time install (tested on macOS; Linux; Windows in Git Bash with Node.js already there — both untested): Node.js if missing (official build into ~/.local/node — no admin password), Playwright + its
 # Chromium, .env, folders, browser self-test. Run by Claude on "install" (SETUP.md) or by hand: bash tools/install.sh
 # Safe to run again. Ends with "INSTALL OK" or "INSTALL FAIL: <reason>".
 cd "$(dirname "$0")/.." || exit 1
@@ -7,7 +7,8 @@ fail(){ echo "INSTALL FAIL: $*"; exit 1; }
 export PATH="$HOME/.local/node/bin:$PATH"
 if ! command -v node >/dev/null || [ "$(node -p 'process.versions.node.split(".")[0]')" -lt 20 ]; then
   case "$(uname -s)-$(uname -m)" in Darwin-arm64) a=darwin-arm64;; Darwin-x86_64) a=darwin-x64;; Linux-x86_64) a=linux-x64;; Linux-aarch64) a=linux-arm64;;
-    *) fail "unsupported system $(uname -sm) (macOS or Linux needed)";; esac
+    MINGW*|MSYS*|CYGWIN*) fail "Windows: install Node.js 20 or newer first (winget install OpenJS.NodeJS.LTS, or https://nodejs.org), start a new session, run this again";;
+    *) fail "unsupported system $(uname -sm) (macOS, Linux, or Windows with Git for Windows)";; esac
   base=https://nodejs.org/dist/latest-v22.x; t=$(mktemp -d)
   curl -fsSL "$base/SHASUMS256.txt" -o "$t/sums" || fail "cannot reach nodejs.org (network?)"
   f=$(grep -o "node-v[0-9.]*-$a\.tar\.gz" "$t/sums" | head -1); [ -n "$f" ] || fail "no Node.js build for $a"

@@ -2,7 +2,7 @@
 
 # Flat-hunt bot for Berlin
 
-An assistant built on Claude: it goes through the landlords' websites by itself, applies in your name, reads the replies in your
+An assistant built and tested with Claude: it goes through the landlords' websites by itself, applies in your name, reads the replies in your
 mailbox and reports briefly. You enter your data and wishes once; after that you write one word — `run`.
 The bot speaks English, German or Russian: you choose the language in the first question of the setup.
 
@@ -24,19 +24,23 @@ in a form. You type the passwords into the file `.env` yourself — never into t
 
 ## Limitations (read before installing)
 - **Berlin only.** The bot is of no use for another city.
-- **Mac only** (tested on macOS). It does not work on Windows.
-- **A paid Claude plan is needed, Pro at least.** The bot runs in the Code tab of the Claude app, and the free plan does not include it.
-  You can take Pro just for the time of your search and cancel it afterwards. Plans: https://claude.com/pricing
-- **Plan limits.** One run is 15–40 minutes of work for Claude and uses a noticeable part of your limit. If Pro is not enough for
-  several runs a day, run less often or switch to Max.
-- **ChatGPT will not do.** A plain chat (ChatGPT, the claude.ai website) cannot control a browser on your computer. It has to be
-  Claude with the Code tab. The bot has not been tested with other agents (Codex, for example).
+- **Tested on a Mac only.** It should also run on Windows and Linux, but nobody has tried that yet: expect rough edges.
+  Windows additionally needs Git for Windows (https://git-scm.com/download/win).
+- **You need an AI agent that works on your own computer** — one of two:
+  - **Claude**, plan Pro or higher (the Code tab of the Claude app). The bot was built and tested with it. The free plan does not
+    include the Code tab.
+  - **ChatGPT**, plan Plus or higher (the Codex app). Not tested: it may work worse or not at all.
+
+  A plain chat window (chatgpt.com, claude.ai) is not enough: it cannot run programs or a browser on your computer.
+- **Plan limits.** One run is 15–40 minutes of work for the agent and uses a noticeable part of your plan's limit. If that is not
+  enough for several runs a day, run less often or take a higher plan. You can take the paid plan just for the time of your search.
+  Claude plans: https://claude.com/pricing
 - **Risk of being blocked.** Portals do not like automation. ImmoScout and immowelt sometimes show a captcha or close access for a
   while. The bot works slowly and like a person would, but the risk of a blocked account stays with you.
 - Websites change. If the scanner of a site breaks, Claude repairs it during the run and says so in the report.
 
 ## What to prepare
-1. A Mac and the Claude app with the Pro plan or higher (the free plan is not enough).
+1. A computer (tested on a Mac) and Claude with the Pro plan or higher — or ChatGPT Plus or higher with the Codex app (not tested).
 2. **A separate Gmail address just for the search.** There will be a lot of mail; login codes and landlords' replies arrive there too.
 3. **A German mobile number** (+49).
 4. **Documents as PDF** (as many as you have): SCHUFA-BonitätsCheck, proof of income (the last 3 payslips, or BWA and
@@ -67,6 +71,12 @@ Do not rename or move the folder later: the whole state of your search is kept i
 **Step 3.** In the Claude app go to the **Code** tab, choose the folder `wohnungssuche-bot` and start a new session.
 
 **Step 4.** Write: `install`. Claude runs the installer and asks for permission to run commands — allow it.
+
+### With ChatGPT instead of Claude (not tested)
+Install the Codex app (https://developers.openai.com/codex/app) and sign in with your ChatGPT account (Plus or higher). Choose any folder and write the same
+line: `Install https://github.com/aanufriev2/wohnungssuche-bot`. Then open the folder `wohnungssuche-bot` as the project and write `setup`.
+The steps below describe the Claude app: in Codex the buttons have other names, and the mail steps work only if Codex has access
+to your Gmail. Tell whoever gave you the bot how it went.
 
 ### What gets installed
 The installation takes a few minutes. It installs:
@@ -177,7 +187,7 @@ To share the bot with someone, give them the link to this repository or the orig
 
 | Problem | What to do |
 |---|---|
-| The Code tab is unavailable or asks for a subscription | you need the Pro plan or higher; the bot does not work on the free plan |
+| The Code tab is unavailable or asks for a subscription | Claude needs the Pro plan or higher; the bot does not work on the free plan |
 | Claude says the usage limit is reached | wait until the limit resets; run less often or switch to Max |
 | Claude says `node` or Playwright is missing | write `install` again |
 | The browser window does not appear | `.env` must contain the line `BR_HEADED=1`; then write `restart the browser` |
@@ -196,17 +206,21 @@ If you have a new version as an archive: unpack it into a new folder and move th
 ---
 
 ## Install from this link
-For an AI agent that has a shell on the user's computer (Claude Code) and was given this repository's link with "install".
-No shell on the user's computer (a chat such as ChatGPT or claude.ai) → tell the user that the bot needs the Claude desktop app,
-tab "Code" (section "Installation" above; German: `README.de.md`, Russian: `README.ru.md`), and stop.
-1. `uname -s` must print `Darwin` (macOS; Linux may work, untested).
+For an AI agent that has a shell on the user's computer (Claude Code: tested; Codex or another agent: untested) and was given this
+repository's link with "install".
+No shell on the user's computer (a plain chat such as chatgpt.com or claude.ai) → tell the user that the bot needs an agent app that
+works on his computer — the Claude app, tab "Code" (plan Pro or higher), or the Codex app (ChatGPT Plus or higher, untested) — see
+"Installation" above (German: `README.de.md`, Russian: `README.ru.md`), and stop.
+1. System: tested on macOS (`uname -s` prints `Darwin`). Linux: the same steps, untested. Windows, untested: run the steps in the
+   bash of Git for Windows (https://git-scm.com/download/win; ask the user to install it if `bash` is missing) and install Node.js 20+ first
+   (`winget install OpenJS.NodeJS.LTS`). Tell the user when his system is one of the untested ones.
 2. The bot's folder is `D="$HOME/wohnungssuche-bot"`. If `$D/profil.json` exists, this is an update: the same steps; they do not
    touch the user's data (`profil.json`, `.env`, `state/`, `docs/`, `upload/`, `profile/` are not part of the download).
 3. Download and unpack (no git needed):
    `mkdir -p "$D" && curl -fsSL https://github.com/aanufriev2/wohnungssuche-bot/archive/refs/heads/main.tar.gz | tar -xz --strip-components 1 -C "$D"`
 4. `bash "$D/tools/install.sh"` — a few minutes; installs Node.js into `~/.local/node` if it is missing, Playwright and its Chromium.
    It must end with `INSTALL OK`. `INSTALL FAIL: <reason>` → fix the reason, run it again.
-5. Tell the user, in the language he wrote in: the bot is in the folder `wohnungssuche-bot` in his home folder; in the Claude app,
-   tab Code, he starts a NEW session with that folder selected and writes the setup command („Einrichtung“ / "setup" / «настройка»);
+5. Tell the user, in the language he wrote in: the bot is in the folder `wohnungssuche-bot` in his home folder; in his agent app
+   (Claude: tab Code) he starts a NEW session with that folder selected and writes the setup command („Einrichtung“ / "setup" / «настройка»);
    the bot then asks which language he wants. Start the interview yourself only if your working directory already is that folder
    (its `CLAUDE.md` and permissions load only there); then continue with `SETUP.md` ("Language", then part 2).

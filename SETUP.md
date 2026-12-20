@@ -24,7 +24,7 @@ words (CLAUDE.md, top). Letters and forms to landlords are German whatever he ch
 ## Part 1 — install (once)
 1. `bash tools/install.sh` (takes a few minutes; installs Node.js into `~/.local/node` if it is missing, Playwright and its Chromium,
    creates `.env`, runs a browser self-test). It ends with `INSTALL OK` or `INSTALL FAIL: <reason>`.
-2. FAIL → read the reason, fix what you can (network → retry; unsupported system → tell the user: macOS or Linux only), run it again.
+2. FAIL → read the reason, fix what you can (network → retry; unsupported system or missing Node.js on Windows → do what the message says), run it again.
 3. OK → tell the user in two sentences what was installed, then go on with part 2.
 
 ## Part 2 — the interview
@@ -39,7 +39,7 @@ number (`+49 …`; landlords call, and some forms accept only +49) · languages 
 
 ### Block 2 — e-mail for the search (person.email)
 Recommend a separate Gmail address only for the flat hunt: dozens of landlord mails arrive, and the bot reads login codes and landlord
-replies there. Then the Gmail connector must be connected to THAT address (Claude app → Settings → Connectors → Gmail). Check whether
+replies there. Then the Gmail connector must be connected to THAT address (Claude app → Settings → Connectors → Gmail; another agent: its own Gmail access, if it has one). Check whether
 Gmail tools are available in this session; if not, explain where to connect it and what is lost without it (he must click HOWOGE
 confirmation links, fill degewo follow-up forms, read codes and landlord replies himself). Ask whether rejection mails should get a
 label when archived (`mail.archiveLabel`, e.g. "Archiv"; he creates the label himself) or just leave the inbox.
@@ -67,7 +67,7 @@ A "yes" here is not a blocker: the scripts then stop on forms with such question
 Max Kaltmiete and max Warmmiete (both apply; explain Kalt vs Warm) · borderline band he still wants to hear about but not apply to
 automatically (`kaltNear`, `warmNear`; suggest max + 20 / + 25 €) · minimum m² · rooms min / max (0 = no limit) · move-in: as soon as
 possible or from a date (`search.moveIn`) · areas: open the map for him (CLAUDE.md "map": `node tools/karte.mjs` in the background,
-then `open http://127.0.0.1:8765`): he clicks the postcode areas he does NOT want (red) or only maybe wants (yellow), everything saves
+then open http://127.0.0.1:8765 in his browser): he clicks the postcode areas he does NOT want (red) or only maybe wants (yellow), everything saves
 itself, he writes "done"; then `node tools/zones.mjs show` and repeat the result to him. He may also just name areas instead
 (`node tools/zones.mjs list`, then `no <names>` / `maybe <names>`; Bezirk, Ortsteil or PLZ) · must-haves,
 no-gos, nice-to-haves in his words → `search.wishes` in German (balcony, not ground floor, lift, bathtub, furnished or not, is a

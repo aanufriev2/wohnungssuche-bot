@@ -5,7 +5,9 @@
       "Bash(node scan.mjs:*)",
       "Bash(node tools/*)",
       "Bash(bash tools/*)",
-      "Bash(open http://127.0.0.1:8765)"
+      "Bash(open http://127.0.0.1:8765)",
+      "Bash(start http://127.0.0.1:8765)",
+      "Bash(xdg-open http://127.0.0.1:8765)"
     ]
   }
 }
